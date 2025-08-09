@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""utf-8"" />
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1"" />
+  <title>Player Profiles</title>
+  <link rel=""stylesheet"" href=""style.css"" />
+  <script src=""https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"" defer></script>
+</head>
+<body>
+  <header class=""header"">
+    <div class=""brand"">
+      <img src=""assets/logo.svg"" class=""logo"" alt=""Logo"" />
+      <div class=""titles"">
+        <h1 class=""title"">Player Profiles</h1>
+        <div id=""whoami"" class=""role"">Not logged in</div>
+      </div>
+    </div>
+    <div class=""controls"">
+      <input id=""searchBar"" class=""input"" type=""search"" placeholder=""Search players..."" />
+      <button id=""loginBtn"" class=""btn secondary"">Login</button>
+      <button id=""logoutBtn"" class=""btn secondary"" style=""display:none"">Logout</button>
+      <button id=""addBtn"" class=""btn"" style=""display:none"">Add Profile</button>
+    </div>
+  </header>
+  <main class=""main"">
+    <section class=""card"">
+      <div class=""table-wrap"">
+        <table>
+          <thead>
+            <tr>
+              <th>Nickname</th><th>Monitor/Hz</th><th>Headphones</th><th>Mouse</th><th>Keyboard</th>
+              <th class=""num"">DPI</th><th class=""num"">Sens</th><th class=""num"">eDPI</th><th class=""num"">Zoom 2x</th><th>CFG</th>
+              <th style=""text-align:right"">Actions</th>
+            </tr>
+          </thead>
+          <tbody id=""profilesBody""><tr><td colspan=""11"" class=""muted center"">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id=""authModal"" class=""modal"" aria-hidden=""true"">
+    <div class=""modal-card"">
+      <h3>Login / Sign up</h3>
+      <form id=""authForm"">
+        <div class=""grid"">
+          <label>Email<input id=""auth_email"" type=""email"" required></label>
+          <label>Password<input id=""auth_password"" type=""password"" required></label>
+        </div>
+        <div class=""row end"">
+          <button type=""button"" id=""signupBtn"" class=""btn secondary"">Sign up</button>
+          <button type=""submit"" class=""btn"">Login</button>
+          <button type=""button"" id=""authCancel"" class=""btn secondary"">Cancel</button>
+        </div>
+        <div id=""authErr"" class=""muted"" style=""margin-top:8px""></div>
+      </form>
+    </div>
+  </div>
+  <div id=""editModal"" class=""modal"" aria-hidden=""true"">
+    <div class=""modal-card"">
+      <h3 id=""editTitle"">Add Player</h3>
+      <form id=""editForm"">
+        <input type=""hidden"" id=""e_id"">
+        <div class=""grid"">
+          <label>Nickname<input id=""e_nick"" required></label>
+          <label>Monitor/Hz<input id=""e_screen""></label>
+          <label>Headphones<input id=""e_head""></label>
+          <label>Mouse<input id=""e_mouse""></label>
+          <label>Keyboard<input id=""e_keyboard""></label>
+          <label>DPI<input id=""e_dpi"" type=""number""></label>
+          <label>Sens<input id=""e_sens"" type=""number"" step=""0.01""></label>
+          <label>Zoom 2x<input id=""e_zoom"" type=""number"" step=""0.01""></label>
+          <label>Country<input id=""e_country""></label>
+          <label>Clan<input id=""e_clan""></label>
+          <label>Favorite Map<input id=""e_map""></label>
+          <label>About Me<textarea id=""e_about"" maxlength=""1000"" rows=""3""></textarea></label>
+        </div>
+        <div class=""row end"">
+          <button type=""submit"" class=""btn"">Save</button>
+          <button type=""button"" id=""cancelEdit"" class=""btn secondary"">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src=""script.js"" defer></script>
+</body>
+</html>
